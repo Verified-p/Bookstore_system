@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{layout :: layout}">
+
+<div th:fragment="content">
+
+    <h3>Add Book</h3>
+
+    <form th:action="@{/books/save}" th:object="${book}" method="post">
+
+        <!-- Error message -->
+        <div class="alert alert-danger"
+             th:if="${#fields.hasErrors('*')}">
+            Please fill all required fields correctly.
+        </div>
+
+        <!-- Title -->
+        <input class="form-control mb-2"
+               th:field="*{title}"
+               placeholder="Title"
+               required />
+
+        <!-- Author -->
+        <input class="form-control mb-2"
+               th:field="*{author}"
+               placeholder="Author"
+               required />
+
+        <!-- ISBN -->
+        <input class="form-control mb-2"
+               th:field="*{isbn}"
+               placeholder="ISBN"
+               required />
+
+        <!-- Price -->
+        <input class="form-control mb-2"
+               th:field="*{price}"
+               type="number"
+               step="0.01"
+               placeholder="Price"
+               required />
+
+        <!-- Category -->
+        <select class="form-control mb-3"
+                th:field="*{category}"
+                required>
+
+            <option value="">Select Category</option>
+
+            <option th:each="c : ${categories}"
+                    th:value="${c}"
+                    th:text="${c}">
+            </option>
+        </select>
+
+        <button type="submit" class="btn btn-success">Save</button>
+        <a th:href="@{/books}" class="btn btn-secondary">Cancel</a>
+
+    </form>
+
+</div>
+</html>

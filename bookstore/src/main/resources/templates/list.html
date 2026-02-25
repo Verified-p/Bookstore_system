@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{layout :: layout}">
+
+<div th:fragment="content">
+
+    <h3>Books</h3>
+
+    <a th:href="@{/books/new}" class="btn btn-primary mb-3">
+        Add Book
+    </a>
+
+    <div th:if="${books.empty}">
+        No books found.
+    </div>
+
+    <table th:unless="${books.empty}" class="table table-bordered">
+
+        <!-- TABLE HEADER -->
+        <thead>
+        <tr>
+            <th>Title</th>
+            <th>Category</th>
+            <th>Price</th>
+            <th>Actions</th>
+        </tr>
+        </thead>
+
+        <!-- TABLE BODY -->
+        <tbody>
+        <tr th:each="book : ${books}">
+
+            <td th:text="${book.title}"></td>
+            <td th:text="${book.category}"></td>
+            <td th:text="${book.price}"></td>
+
+            <!-- ✅ ACTION BUTTONS -->
+            <td>
+
+                <a th:href="@{/books/edit/{id}(id=${book.id})}"
+                   class="btn btn-warning btn-sm">
+                    Edit
+                </a>
+
+                <a th:href="@{/books/delete/{id}(id=${book.id})}"
+                   class="btn btn-danger btn-sm"
+                   onclick="return confirm('Delete this book?');">
+                    Delete
+                </a>
+
+            </td>
+
+        </tr>
+        </tbody>
+
+    </table>
+
+</div>
+</html>

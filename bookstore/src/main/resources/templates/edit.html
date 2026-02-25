@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{layout :: layout}">
+
+<div th:fragment="content">
+
+    <h3>Edit Book</h3>
+
+    <form th:action="@{/books/update/{id}(id=${book.id})}"
+          th:object="${book}"
+          method="post">
+
+        <!-- Error message -->
+        <div class="alert alert-danger"
+             th:if="${#fields.hasErrors('*')}">
+            Please correct the errors below.
+        </div>
+
+        <!-- Title -->
+        <input class="form-control mb-2"
+               th:field="*{title}"
+               required />
+
+        <!-- Author -->
+        <input class="form-control mb-2"
+               th:field="*{author}"
+               required />
+
+        <!-- ISBN -->
+        <input class="form-control mb-2"
+               th:field="*{isbn}"
+               required />
+
+        <!-- Price -->
+        <input class="form-control mb-2"
+               th:field="*{price}"
+               type="number"
+               step="0.01"
+               required />
+
+        <!-- Category -->
+        <select class="form-control mb-3"
+                th:field="*{category}"
+                required>
+
+            <option th:each="c : ${categories}"
+                    th:value="${c}"
+                    th:text="${c}">
+            </option>
+        </select>
+
+        <button type="submit" class="btn btn-warning">Update</button>
+        <a th:href="@{/books}" class="btn btn-secondary">Cancel</a>
+
+    </form>
+
+</div>
+</html>
